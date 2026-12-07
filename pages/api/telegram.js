@@ -22,9 +22,13 @@ async function resolveChatId(token) {
 }
 
 export default async function handler(req, res) {
-  const token =
-    process.env.TELEGRAM_BOT_TOKEN ||
-    "9128429314:AAEpe9ReVQPj9Pn8Yl5fjF6hXow7_G1M0Tg";
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+
+  if (!token) {
+    return res.status(500).json({
+      error: "TELEGRAM_BOT_TOKEN belum dikonfigurasi pada environment variables.",
+    });
+  }
 
   const chatId = await resolveChatId(token);
 
@@ -35,7 +39,7 @@ export default async function handler(req, res) {
     });
   }
 
-  // Dukungan GET http://localhost:3000/api/telegram untuk tes koneksi instan
+  // Dukungan GET /api/telegram untuk tes koneksi instan
   const isTest = req.method === "GET";
   const bodyData = isTest
     ? {
