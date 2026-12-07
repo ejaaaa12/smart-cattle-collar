@@ -56,17 +56,17 @@ export default function LoginPage() {
       style={{
         minHeight: '100vh',
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-        backgroundColor: '#f8fafc',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+        backgroundColor: '#F4F2EC',
+        fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
       }}
     >
       {/* PANEL KIRI: BRANDING & VISUALISASI SISTEM */}
       <div
         style={{
-          background: 'linear-gradient(145deg, #064e3b 0%, #0f172a 65%)',
-          color: '#fff',
-          padding: '48px',
+          background: 'linear-gradient(145deg, #10172E 0%, #1d3540 55%, #2F5D56 100%)',
+          color: '#F4F2EC',
+          padding: '44px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -81,20 +81,20 @@ export default function LoginPage() {
               width: '44px',
               height: '44px',
               borderRadius: '12px',
-              backgroundColor: 'rgba(16, 185, 129, 0.2)',
-              border: '1px solid #10b981',
+              backgroundColor: 'rgba(94, 140, 123, 0.22)',
+              border: '1px solid rgba(138, 181, 165, 0.45)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <GiCow size={26} color="#34d399" />
+            <GiCow size={26} color="#8AB5A5" />
           </div>
           <div>
-            <span style={{ fontWeight: 800, fontSize: '20px', letterSpacing: '-0.3px', display: 'block' }}>
-              SmartCattle
+            <span style={{ fontWeight: 800, fontSize: '19px', letterSpacing: '-0.3px', display: 'block', color: '#ffffff' }}>
+              Smart Cattle Collar
             </span>
-            <span style={{ fontSize: '12px', color: '#6ee7b7' }}>
+            <span style={{ fontSize: '12px', color: '#a7d3c3' }}>
               LoRa Livestock Telemetry
             </span>
           </div>
@@ -109,9 +109,9 @@ export default function LoginPage() {
               gap: '6px',
               fontSize: '12px',
               fontWeight: 600,
-              color: '#6ee7b7',
-              backgroundColor: 'rgba(16, 185, 129, 0.15)',
-              border: '1px solid rgba(16, 185, 129, 0.35)',
+              color: '#a7d3c3',
+              backgroundColor: 'rgba(94, 140, 123, 0.2)',
+              border: '1px solid rgba(138, 181, 165, 0.35)',
               padding: '5px 12px',
               borderRadius: '999px',
               marginBottom: '18px',
@@ -120,7 +120,7 @@ export default function LoginPage() {
             <LuRadio size={14} /> LPWAN 920–923 MHz Active
           </span>
 
-          <h1 style={{ fontSize: '32px', fontWeight: 800, lineHeight: 1.25 }}>
+          <h1 style={{ fontSize: '31px', fontWeight: 800, lineHeight: 1.25, color: '#ffffff' }}>
             Kendali Penuh Kesehatan &amp; Lokasi Ternak dalam Satu Layar.
           </h1>
 
@@ -130,20 +130,20 @@ export default function LoginPage() {
 
           {/* Highlight Poin */}
           <div style={{ marginTop: '28px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', color: '#e2e8f0' }}>
-              <LuActivity color="#34d399" size={18} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', color: '#F4F2EC' }}>
+              <LuActivity color="#9A8FBF" size={18} />
               <span>Deteksi anomali kesehatan ternak berbasis AI</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', color: '#e2e8f0' }}>
-              <LuMapPin color="#34d399" size={18} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', color: '#F4F2EC' }}>
+              <LuMapPin color="#8AB5A5" size={18} />
               <span>Pemetaan spasial &amp; peringatan geofencing otomatis</span>
             </div>
           </div>
         </div>
 
         {/* Footer Kiri */}
-        <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-          © 2026 SmartCattle Monitoring System • Capstone Project
+        <div style={{ fontSize: '12px', color: '#94A3B8' }}>
+          © 2026 Smart Cattle Collar • Capstone Project
         </div>
       </div>
 
@@ -160,11 +160,11 @@ export default function LoginPage() {
           style={{
             width: '100%',
             maxWidth: '420px',
-            backgroundColor: '#fff',
+            backgroundColor: '#ffffff',
             padding: '36px',
             borderRadius: '20px',
-            border: '1px solid #e2e8f0',
-            boxShadow: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            border: '1px solid #e6e2d8',
+            boxShadow: '0 12px 32px -12px rgba(16, 23, 46, 0.1)',
           }}
         >
           <Link
@@ -175,7 +175,7 @@ export default function LoginPage() {
               gap: '6px',
               fontSize: '13px',
               fontWeight: 600,
-              color: '#059669',
+              color: '#2F5D56',
               textDecoration: 'none',
             }}
           >
@@ -183,10 +183,10 @@ export default function LoginPage() {
           </Link>
 
           <div style={{ marginTop: '20px', marginBottom: '24px' }}>
-            <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a' }}>
+            <h2 style={{ fontSize: '26px', fontWeight: 800, color: '#10172E', margin: 0 }}>
               Selamat Datang
             </h2>
-            <p style={{ fontSize: '14px', color: '#64748b', marginTop: '4px' }}>
+            <p style={{ fontSize: '14px', color: '#5b6475', marginTop: '4px' }}>
               Masuk untuk mengakses dashboard pemantauan ternak.
             </p>
           </div>
@@ -197,16 +197,16 @@ export default function LoginPage() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                backgroundColor: '#fef2f2',
-                border: '1px solid #fecaca',
-                color: '#b91c1c',
+                backgroundColor: '#fffbfa',
+                border: '1px solid rgba(217, 119, 106, 0.5)',
+                color: '#a6463a',
                 fontSize: '13px',
                 padding: '10px 12px',
                 borderRadius: '10px',
                 marginBottom: '16px',
               }}
             >
-              <LuTriangleAlert size={16} style={{ flexShrink: 0 }} />
+              <LuTriangleAlert size={16} color="#D9776A" style={{ flexShrink: 0 }} />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -214,13 +214,13 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {/* Input Email */}
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#10172E', marginBottom: '6px' }}>
                 Email Pengguna
               </label>
               <div style={{ position: 'relative' }}>
                 <LuMail
                   size={18}
-                  color="#94a3b8"
+                  color="#5B87A6"
                   style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }}
                 />
                 <input
@@ -233,7 +233,9 @@ export default function LoginPage() {
                     width: '100%',
                     padding: '11px 12px 11px 38px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #dcd7cb',
+                    backgroundColor: '#fdfcfa',
+                    color: '#10172E',
                     fontSize: '14px',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -244,13 +246,13 @@ export default function LoginPage() {
 
             {/* Input Password */}
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#10172E', marginBottom: '6px' }}>
                 Password
               </label>
               <div style={{ position: 'relative' }}>
                 <LuLock
                   size={18}
-                  color="#94a3b8"
+                  color="#5B87A6"
                   style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }}
                 />
                 <input
@@ -263,7 +265,9 @@ export default function LoginPage() {
                     width: '100%',
                     padding: '11px 40px 11px 38px',
                     borderRadius: '10px',
-                    border: '1px solid #cbd5e1',
+                    border: '1px solid #dcd7cb',
+                    backgroundColor: '#fdfcfa',
+                    color: '#10172E',
                     fontSize: '14px',
                     outline: 'none',
                     boxSizing: 'border-box',
@@ -280,7 +284,7 @@ export default function LoginPage() {
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
-                    color: '#64748b',
+                    color: '#5b6475',
                     display: 'flex',
                     alignItems: 'center',
                   }}
@@ -293,8 +297,8 @@ export default function LoginPage() {
             <button
               type="submit"
               style={{
-                backgroundColor: '#059669',
-                color: '#fff',
+                backgroundColor: '#2F5D56',
+                color: '#ffffff',
                 padding: '12px',
                 borderRadius: '10px',
                 border: 'none',
@@ -302,7 +306,7 @@ export default function LoginPage() {
                 fontSize: '15px',
                 cursor: 'pointer',
                 marginTop: '6px',
-                boxShadow: '0 4px 12px rgba(5, 150, 105, 0.25)',
+                boxShadow: '0 4px 14px rgba(47, 93, 86, 0.25)',
               }}
             >
               Masuk ke Sistem
@@ -314,11 +318,11 @@ export default function LoginPage() {
             style={{
               marginTop: '24px',
               paddingTop: '18px',
-              borderTop: '1px solid #e2e8f0',
+              borderTop: '1px solid #e6e2d8',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600, color: '#64748b', marginBottom: '10px' }}>
-              <LuShieldCheck size={15} color="#059669" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 600, color: '#5b6475', marginBottom: '10px' }}>
+              <LuShieldCheck size={15} color="#5E8C7B" />
               <span>Akses Cepat Akun Demo (Klik untuk isi):</span>
             </div>
 
@@ -327,13 +331,13 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => fillDemoAccount('admin')}
                 style={{
-                  padding: '8px 10px',
+                  padding: '9px 10px',
                   borderRadius: '8px',
-                  border: '1px solid #cbd5e1',
-                  backgroundColor: '#f8fafc',
-                  fontSize: '12px',
+                  border: '1px solid rgba(154, 143, 191, 0.5)',
+                  backgroundColor: 'rgba(154, 143, 191, 0.14)',
+                  fontSize: '12.5px',
                   fontWeight: 600,
-                  color: '#0f172a',
+                  color: '#10172E',
                   cursor: 'pointer',
                 }}
               >
@@ -343,13 +347,13 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => fillDemoAccount('petugas')}
                 style={{
-                  padding: '8px 10px',
+                  padding: '9px 10px',
                   borderRadius: '8px',
-                  border: '1px solid #cbd5e1',
-                  backgroundColor: '#f8fafc',
-                  fontSize: '12px',
+                  border: '1px solid rgba(91, 135, 166, 0.45)',
+                  backgroundColor: 'rgba(91, 135, 166, 0.14)',
+                  fontSize: '12.5px',
                   fontWeight: 600,
-                  color: '#0f172a',
+                  color: '#10172E',
                   cursor: 'pointer',
                 }}
               >

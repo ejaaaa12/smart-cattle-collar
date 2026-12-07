@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { MapContainer, TileLayer, Polygon, Marker, Popup, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Marker, Popup, Tooltip, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -28,27 +28,61 @@ const createCowIcon = (isAlert) =>
   });
 
 // Komponen pembantu agar kamera peta otomatis menyesuaikan saat posisi sapi bergeser
-function MapAutoCenter({ cattleList }) {
+function MapAutoCenter({ cattleList, disableAutoPan }) {
   const map = useMap();
 
   useEffect(() => {
+    if (disableAutoPan) return;
     if (cattleList && cattleList.length > 0) {
       const latestCow = cattleList[0];
       if (latestCow.lat && latestCow.lng) {
         map.panTo([latestCow.lat, latestCow.lng], { animate: true });
       }
     }
-  }, [cattleList, map]);
+  }, [cattleList, map, disableAutoPan]);
 
   return null;
 }
 
-export default function FieldMapOverview({ polygonPoints = [], cattleList = [] }) {
-  const activePolygon = polygonPoints.length >= 3 ? polygonPoints : DEFAULT_POLYGON;
+// Komponen pembantu untuk otomatis fitBounds ke poligon lahan yang dipilih
+function MapFitSelectedLahan({ selectedPolygon }) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (selectedPolygon && selectedPolygon.length >= 3) {
+      const bounds = L.latLngBounds(selectedPolygon);
+      if (bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 17, animate: true });
+      }
+    }
+  }, [selectedPolygon, map]);
+
+  return null;
+}
+
+export default function FieldMapOverview({
+  polygonPoints = [],
+  cattleList = [],
+  lahanList = [],
+  selectedLahanId = null,
+  onSelectLahan = null,
+  height = "350px",
+}) {
+  const hasMultipleLahan = Array.isArray(lahanList) && lahanList.length > 0;
+  const selectedLahan = hasMultipleLahan
+    ? lahanList.find((l) => String(l.id) === String(selectedLahanId)) || lahanList[0]
+    : null;
+
+  const activePolygon = selectedLahan?.koordinat?.length >= 3
+    ? selectedLahan.koordinat
+    : polygonPoints.length >= 3
+      ? polygonPoints
+      : DEFAULT_POLYGON;
+
   const centerPosition = activePolygon[0] || [-6.9025, 107.6205];
 
   return (
-    <div style={{ width: "100%", height: "350px", borderRadius: "8px", overflow: "hidden" }}>
+    <div style={{ width: "100%", height, borderRadius: "10px", overflow: "hidden" }}>
       <MapContainer
         center={centerPosition}
         zoom={16}
@@ -60,18 +94,62 @@ export default function FieldMapOverview({ polygonPoints = [], cattleList = [] }
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {/* Area Poligon Virtual Fencing */}
-        <Polygon
-          positions={activePolygon}
-          pathOptions={{
-            color: "#16a34a",
-            fillColor: "#22c55e",
-            fillOpacity: 0.18,
-            weight: 2,
-          }}
-        />
+        {/* Mode Multi-Lahan (halaman Kelola Lahan) */}
+        {hasMultipleLahan ? (
+          lahanList.map((lahan) => {
+            if (!lahan.koordinat || lahan.koordinat.length < 3) return null;
+            const isSelected = String(lahan.id) === String(selectedLahan?.id);
 
-        <MapAutoCenter cattleList={cattleList} />
+            return (
+              <Polygon
+                key={lahan.id}
+                positions={lahan.koordinat}
+                pathOptions={
+                  isSelected
+                    ? {
+                        color: "#2F5D56",
+                        fillColor: "#5E8C7B",
+                        fillOpacity: 0.28,
+                        weight: 3,
+                      }
+                    : {
+                        color: "#5B87A6",
+                        fillColor: "#5B87A6",
+                        fillOpacity: 0.1,
+                        weight: 1.5,
+                        dashArray: "4 4",
+                      }
+                }
+                eventHandlers={
+                  onSelectLahan
+                    ? {
+                        click: () => onSelectLahan(lahan.id),
+                      }
+                    : undefined
+                }
+              >
+                <Tooltip sticky>{lahan.nama}</Tooltip>
+              </Polygon>
+            );
+          })
+        ) : (
+          /* Mode Tunggal (default bawaan halaman lain) */
+          <Polygon
+            positions={activePolygon}
+            pathOptions={{
+              color: "#16a34a",
+              fillColor: "#22c55e",
+              fillOpacity: 0.18,
+              weight: 2,
+            }}
+          />
+        )}
+
+        {hasMultipleLahan && selectedLahan?.koordinat?.length >= 3 && (
+          <MapFitSelectedLahan selectedPolygon={selectedLahan.koordinat} />
+        )}
+
+        <MapAutoCenter cattleList={cattleList} disableAutoPan={hasMultipleLahan} />
 
         {/* Marker Posisi Sapi Real-Time dari EMQX MQTT */}
         {cattleList.map((cow) => {

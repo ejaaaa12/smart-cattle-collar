@@ -49,8 +49,43 @@ export default function LandingPage() {
     },
   ];
 
+  const architectureSteps = [
+    {
+      step: '01 • Edge Node',
+      title: 'Smart Cattle Collar',
+      desc: 'ESP32 membaca sensor suhu (MLX90614), detak jantung (MAX30102), IMU (MPU-6050), dan GPS (NEO-6M), lalu mengirim paket via LoRa.',
+      icon: <LuCpu size={24} color="#5E8C7B" />,
+      badgeBg: 'rgba(94, 140, 123, 0.16)',
+      stepColor: '#2F5D56',
+    },
+    {
+      step: '02 • Transmisi LPWAN',
+      title: 'LoRa Gateway',
+      desc: 'Gateway berbasis Raspberry Pi menerima paket data frekuensi 920–923 MHz dari jangkauan hingga beberapa kilometer di area peternakan.',
+      icon: <LuRadio size={24} color="#5B87A6" />,
+      badgeBg: 'rgba(91, 135, 166, 0.16)',
+      stepColor: '#5B87A6',
+    },
+    {
+      step: '03 • Cloud & AI',
+      title: 'MQTT Broker & Backend',
+      desc: 'Data diteruskan ke broker MQTT, diproses oleh backend & model klasifikasi AI untuk deteksi anomali kesehatan dan batas geofencing.',
+      icon: <LuServer size={24} color="#9A8FBF" />,
+      badgeBg: 'rgba(154, 143, 191, 0.18)',
+      stepColor: '#6d6296',
+    },
+    {
+      step: '04 • Aplikasi',
+      title: 'Web Monitoring',
+      desc: 'Peternak dan petugas memantau peta spasial Leaflet, grafik biometrik, serta menerima notifikasi dini jika ternak keluar zona.',
+      icon: <LuLayoutDashboard size={24} color="#a37a2d" />,
+      badgeBg: 'rgba(227, 183, 102, 0.24)',
+      stepColor: '#9c7224',
+    },
+  ];
+
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', color: '#0f172a', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#F4F2EC', color: '#10172E', fontFamily: "'Inter', system-ui, -apple-system, sans-serif" }}>
       {/* NAVBAR */}
       <header
         style={{
@@ -58,20 +93,22 @@ export default function LandingPage() {
           top: 0,
           zIndex: 50,
           display: 'flex',
+          flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '16px 40px',
-          backgroundColor: 'rgba(255, 255, 255, 0.92)',
+          gap: '12px',
+          padding: '14px 32px',
+          backgroundColor: 'rgba(244, 242, 236, 0.92)',
           backdropFilter: 'blur(8px)',
-          borderBottom: '1px solid #e2e8f0',
+          borderBottom: '1px solid #e2ded3',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 800, fontSize: '20px', color: '#047857' }}>
-          <GiCow size={30} />
-          <span>SmartCattle</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 800, fontSize: '19px', color: '#2F5D56' }}>
+          <GiCow size={28} color="#5E8C7B" />
+          <span>Smart Cattle Collar</span>
         </div>
 
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '28px', fontSize: '14px', fontWeight: 500, color: '#475569' }}>
+        <nav style={{ display: 'flex', alignItems: 'center', gap: '24px', fontSize: '14px', fontWeight: 500, color: '#475569' }}>
           <a href="#arsitektur" style={{ textDecoration: 'none', color: 'inherit' }}>Arsitektur Sistem</a>
           <a href="#perangkat" style={{ textDecoration: 'none', color: 'inherit' }}>Kalung &amp; AI</a>
           <Link
@@ -80,12 +117,13 @@ export default function LandingPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
-              backgroundColor: '#059669',
-              color: '#fff',
+              backgroundColor: '#2F5D56',
+              color: '#ffffff',
               padding: '9px 18px',
-              borderRadius: '8px',
+              borderRadius: '9px',
               textDecoration: 'none',
               fontWeight: 600,
+              boxShadow: '0 4px 12px rgba(47, 93, 86, 0.2)',
             }}
           >
             Login <LuArrowRight />
@@ -94,35 +132,48 @@ export default function LandingPage() {
       </header>
 
       {/* HERO SECTION */}
-      <section style={{ maxWidth: '1140px', margin: '0 auto', padding: '56px 24px 72px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '48px', alignItems: 'center' }}>
+      <section style={{ maxWidth: '1140px', margin: '0 auto', padding: '52px 24px 68px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '44px', alignItems: 'center' }}>
         <div>
-          <span style={{ display: 'inline-block', backgroundColor: '#d1fae5', color: '#065f46', fontSize: '12px', fontWeight: 700, padding: '6px 14px', borderRadius: '999px', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+          <span
+            style={{
+              display: 'inline-block',
+              backgroundColor: 'rgba(94, 140, 123, 0.16)',
+              border: '1px solid rgba(94, 140, 123, 0.35)',
+              color: '#2F5D56',
+              fontSize: '12px',
+              fontWeight: 700,
+              padding: '6px 14px',
+              borderRadius: '999px',
+              letterSpacing: '0.5px',
+              textTransform: 'uppercase',
+            }}
+          >
             LoRa IoT &amp; Smart Livestock System
           </span>
 
-          <h1 style={{ fontSize: '42px', fontWeight: 800, lineHeight: 1.15, marginTop: '18px', color: '#0f172a' }}>
+          <h1 style={{ fontSize: '40px', fontWeight: 800, lineHeight: 1.15, marginTop: '18px', color: '#10172E', letterSpacing: '-0.4px' }}>
             Pemantauan Fisiologis &amp; Pelacakan Spasial Ternak Real-Time
           </h1>
 
-          <p style={{ color: '#475569', fontSize: '17px', lineHeight: 1.6, marginTop: '18px' }}>
-            Sistem prototipe kalung pintar berbasis komunikasi jarak jauh <strong>LoRa (920–923 MHz)</strong> untuk memantau detak jantung, suhu tubuh, koordinat GPS, serta penerapan <em>context-aware virtual fencing</em> pada sapi.
+          <p style={{ color: '#4a5568', fontSize: '16.5px', lineHeight: 1.6, marginTop: '16px' }}>
+            Sistem prototipe kalung pintar berbasis komunikasi jarak jauh <strong style={{ color: '#2F5D56' }}>LoRa (920–923 MHz)</strong> untuk memantau detak jantung, suhu tubuh, koordinat GPS, serta penerapan <em>context-aware virtual fencing</em> pada sapi.
           </p>
 
-          <div style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
+          <div style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
             <Link
               href="/login"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                backgroundColor: '#059669',
-                color: '#fff',
-                padding: '13px 26px',
+                backgroundColor: '#2F5D56',
+                color: '#ffffff',
+                padding: '13px 24px',
                 borderRadius: '10px',
                 textDecoration: 'none',
                 fontWeight: 600,
                 fontSize: '15px',
-                boxShadow: '0 4px 14px rgba(5, 150, 105, 0.25)',
+                boxShadow: '0 6px 16px rgba(47, 93, 86, 0.25)',
               }}
             >
               Masuk ke Dashboard <LuArrowRight />
@@ -134,14 +185,14 @@ export default function LandingPage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                backgroundColor: '#fff',
-                color: '#0f172a',
+                backgroundColor: '#ffffff',
+                color: '#10172E',
                 padding: '13px 22px',
                 borderRadius: '10px',
                 textDecoration: 'none',
                 fontWeight: 600,
                 fontSize: '15px',
-                border: '1px solid #cbd5e1',
+                border: '1px solid #dcd7cb',
               }}
             >
               Lihat Arsitektur
@@ -155,103 +206,125 @@ export default function LandingPage() {
             position: 'relative',
             borderRadius: '20px',
             overflow: 'hidden',
-            backgroundColor: '#0f172a',
-            border: '1px solid #cbd5e1',
-            boxShadow: '0 20px 35px -10px rgba(15, 23, 42, 0.15)',
+            background: 'linear-gradient(145deg, #10172E 0%, #1d3540 60%, #2F5D56 100%)',
+            border: '1px solid rgba(94, 140, 123, 0.35)',
+            boxShadow: '0 20px 35px -10px rgba(16, 23, 46, 0.25)',
             minHeight: '360px',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
             padding: '24px',
-            color: '#fff',
+            color: '#F4F2EC',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: 'rgba(16, 185, 129, 0.2)', border: '1px solid #10b981', color: '#6ee7b7', fontSize: '12px', fontWeight: 600, padding: '4px 12px', borderRadius: '999px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                backgroundColor: 'rgba(94, 140, 123, 0.22)',
+                border: '1px solid rgba(138, 181, 165, 0.45)',
+                color: '#a7d3c3',
+                fontSize: '11.5px',
+                fontWeight: 600,
+                padding: '4px 12px',
+                borderRadius: '999px',
+              }}
+            >
               ● LIVE TELEMETRY NODE #01
             </span>
-            <span style={{ fontSize: '12px', color: '#94a3b8' }}>LoRa 923 MHz • RSSI -78 dBm</span>
+            <span style={{ fontSize: '12px', color: '#cbd5e1' }}>LoRa 923 MHz • RSSI -78 dBm</span>
           </div>
 
           <div style={{ textAlign: 'center', margin: '24px 0' }}>
-            <div style={{ width: '96px', height: '96px', margin: '0 auto', borderRadius: '50%', backgroundColor: 'rgba(16, 185, 129, 0.15)', border: '2px solid #10b981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <GiCow size={54} color="#34d399" />
+            <div
+              style={{
+                width: '92px',
+                height: '92px',
+                margin: '0 auto',
+                borderRadius: '50%',
+                backgroundColor: 'rgba(94, 140, 123, 0.18)',
+                border: '2px solid #5E8C7B',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <GiCow size={50} color="#8AB5A5" />
             </div>
-            <p style={{ marginTop: '12px', fontWeight: 700, fontSize: '16px' }}>Sapi Limousin — ID: COW-001</p>
-            <p style={{ fontSize: '13px', color: '#94a3b8' }}>Status AI: <strong style={{ color: '#34d399' }}>Normal (Merumput Aktif)</strong></p>
+            <p style={{ marginTop: '12px', fontWeight: 700, fontSize: '16px', color: '#ffffff' }}>Sapi Limousin — ID: COW-001</p>
+            <p style={{ fontSize: '13px', color: '#cbd5e1' }}>
+              Status AI: <strong style={{ color: '#E3B766' }}>Normal (Merumput Aktif)</strong>
+            </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', backgroundColor: 'rgba(30, 41, 59, 0.9)', padding: '14px', borderRadius: '12px', border: '1px solid #334155' }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: '10px',
+              backgroundColor: 'rgba(16, 23, 46, 0.72)',
+              padding: '14px',
+              borderRadius: '12px',
+              border: '1px solid rgba(244, 242, 236, 0.12)',
+            }}
+          >
             <div>
-              <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block' }}>Detak Jantung</span>
-              <strong style={{ fontSize: '15px', color: '#f8fafc' }}>68 BPM</strong>
+              <span style={{ fontSize: '11px', color: '#94A3B8', display: 'block' }}>Detak Jantung</span>
+              <strong style={{ fontSize: '15px', color: '#F4F2EC' }}>68 BPM</strong>
             </div>
             <div>
-              <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block' }}>Suhu Tubuh</span>
-              <strong style={{ fontSize: '15px', color: '#f8fafc' }}>38.5 °C</strong>
+              <span style={{ fontSize: '11px', color: '#94A3B8', display: 'block' }}>Suhu Tubuh</span>
+              <strong style={{ fontSize: '15px', color: '#F4F2EC' }}>38.5 °C</strong>
             </div>
             <div>
-              <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block' }}>Virtual Fence</span>
-              <strong style={{ fontSize: '15px', color: '#34d399' }}>Aman (Zona A)</strong>
+              <span style={{ fontSize: '11px', color: '#94A3B8', display: 'block' }}>Virtual Fence</span>
+              <strong style={{ fontSize: '15px', color: '#8AB5A5' }}>Aman (Zona A)</strong>
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION ARSITEKTUR SISTEM */}
-      <section id="arsitektur" style={{ backgroundColor: '#fff', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', padding: '72px 24px' }}>
+      <section id="arsitektur" style={{ backgroundColor: '#ffffff', borderTop: '1px solid #e6e2d8', borderBottom: '1px solid #e6e2d8', padding: '68px 24px' }}>
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 48px' }}>
-            <h2 style={{ fontSize: '30px', fontWeight: 800 }}>Arsitektur Sistem End-to-End</h2>
-            <p style={{ color: '#475569', marginTop: '10px', fontSize: '15px' }}>
+          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 44px' }}>
+            <h2 style={{ fontSize: '29px', fontWeight: 800, color: '#10172E' }}>Arsitektur Sistem End-to-End</h2>
+            <p style={{ color: '#5b6475', marginTop: '10px', fontSize: '15px' }}>
               Alur akuisisi data sensor dari leher ternak menuju server pemrosesan hingga visualisasi web secara real-time tanpa bergantung pada jaringan seluler di area padang rumput.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '20px' }}>
-            {[
-              {
-                step: '01 • Edge Node',
-                title: 'Smart Cattle Collar',
-                desc: 'ESP32 membaca sensor suhu (MLX90614), detak jantung (MAX30102), IMU (MPU-6050), dan GPS (NEO-6M), lalu mengirim paket via LoRa.',
-                icon: <LuCpu size={26} color="#059669" />,
-              },
-              {
-                step: '02 • Transmisi LPWAN',
-                title: 'LoRa Gateway',
-                desc: 'Gateway berbasis Raspberry Pi menerima paket data frekuensi 920–923 MHz dari jangkauan hingga beberapa kilometer di area peternakan.',
-                icon: <LuRadio size={26} color="#059669" />,
-              },
-              {
-                step: '03 • Cloud & AI',
-                title: 'MQTT Broker & Backend',
-                desc: 'Data diteruskan ke broker MQTT, diproses oleh backend & model klasifikasi AI untuk deteksi anomali kesehatan dan batas geofencing.',
-                icon: <LuServer size={26} color="#059669" />,
-              },
-              {
-                step: '04 • Aplikasi',
-                title: 'Web Monitoring',
-                desc: 'Peternak dan petugas memantau peta spasial Leaflet, grafik biometrik, serta menerima notifikasi dini jika ternak keluar zona.',
-                icon: <LuLayoutDashboard size={26} color="#059669" />,
-              },
-            ].map((item) => (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '18px' }}>
+            {architectureSteps.map((item) => (
               <div
                 key={item.step}
                 style={{
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid #e2e8f0',
+                  backgroundColor: '#F4F2EC',
+                  border: '1px solid #e6e2d8',
                   borderRadius: '16px',
-                  padding: '24px',
+                  padding: '22px',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                  <div style={{ width: '46px', height: '46px', borderRadius: '12px', backgroundColor: '#d1fae5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div
+                    style={{
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '12px',
+                      backgroundColor: item.badgeBg,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
                     {item.icon}
                   </div>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#059669' }}>{item.step}</span>
+                  <span style={{ fontSize: '12px', fontWeight: 700, color: item.stepColor }}>{item.step}</span>
                 </div>
-                <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '8px' }}>{item.title}</h3>
-                <p style={{ fontSize: '14px', color: '#475569', lineHeight: 1.55 }}>{item.desc}</p>
+                <h3 style={{ fontSize: '17.5px', fontWeight: 700, marginBottom: '8px', color: '#10172E' }}>{item.title}</h3>
+                <p style={{ fontSize: '13.5px', color: '#4a5568', lineHeight: 1.55, margin: 0 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -259,14 +332,16 @@ export default function LandingPage() {
       </section>
 
       {/* SECTION KALUNG PINTAR & MODEL AI */}
-      <section id="perangkat" style={{ maxWidth: '1140px', margin: '0 auto', padding: '72px 24px' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px', alignItems: 'start' }}>
+      <section id="perangkat" style={{ maxWidth: '1140px', margin: '0 auto', padding: '68px 24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '28px', alignItems: 'start' }}>
           {/* KARTU HARDWARE KALUNG + GAMBAR KOMPONEN LENGKAP */}
-          <div style={{ backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '20px', padding: '32px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#059669', textTransform: 'uppercase' }}>Hardware Wearable</span>
-            <h3 style={{ fontSize: '24px', fontWeight: 800, marginTop: '6px' }}>Desain Kalung Multi-Sensor</h3>
+          <div style={{ backgroundColor: '#ffffff', border: '1px solid #e6e2d8', borderRadius: '20px', padding: '28px' }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, color: '#5B87A6', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+              Hardware Wearable
+            </span>
+            <h3 style={{ fontSize: '23px', fontWeight: 800, marginTop: '6px', color: '#10172E' }}>Desain Kalung Multi-Sensor</h3>
 
-            <div style={{ marginTop: '16px', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '12px', backgroundColor: '#fff' }}>
+            <div style={{ marginTop: '16px', borderRadius: '12px', border: '1px solid #e6e2d8', padding: '12px', backgroundColor: '#ffffff' }}>
               <img
                 src="/kalung.jpg"
                 alt="Anatomi Komponen Smart Cattle Collar"
@@ -274,11 +349,11 @@ export default function LandingPage() {
               />
             </div>
 
-            <p style={{ color: '#475569', fontSize: '14px', marginTop: '16px', lineHeight: 1.6 }}>
+            <p style={{ color: '#4a5568', fontSize: '14px', marginTop: '16px', lineHeight: 1.6 }}>
               Dirancang dengan kompartemen terpisah: modul atas untuk mikrokontroler, transceiver LoRa, GPS, dan IMU; bagian dalam untuk sensor kontak kulit &amp; motor vibrasi; serta kompartemen baterai di sisi bawah sebagai penyeimbang.
             </p>
 
-            <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ marginTop: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {hardwareList.map((sensor) => (
                 <div
                   key={sensor.name}
@@ -287,18 +362,18 @@ export default function LandingPage() {
                     alignItems: 'center',
                     gap: '14px',
                     padding: '10px 12px',
-                    backgroundColor: '#f8fafc',
+                    backgroundColor: '#F4F2EC',
                     borderRadius: '12px',
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid #e6e2d8',
                   }}
                 >
                   <div
                     style={{
-                      width: '54px',
-                      height: '54px',
+                      width: '52px',
+                      height: '52px',
                       borderRadius: '10px',
                       backgroundColor: '#ffffff',
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid #dcd7cb',
                       padding: '4px',
                       flexShrink: 0,
                       display: 'flex',
@@ -314,8 +389,8 @@ export default function LandingPage() {
                     />
                   </div>
 
-                  <span style={{ fontSize: '14px', lineHeight: 1.5, color: '#334155' }}>
-                    <strong style={{ color: '#0f172a' }}>{sensor.name}:</strong> {sensor.desc}
+                  <span style={{ fontSize: '13.5px', lineHeight: 1.5, color: '#4a5568' }}>
+                    <strong style={{ color: '#10172E' }}>{sensor.name}:</strong> {sensor.desc}
                   </span>
                 </div>
               ))}
@@ -323,30 +398,32 @@ export default function LandingPage() {
           </div>
 
           {/* KARTU MODEL AI & VIRTUAL FENCING */}
-          <div style={{ backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '20px', padding: '32px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#059669', textTransform: 'uppercase' }}>Kecerdasan Buatan</span>
-            <h3 style={{ fontSize: '24px', fontWeight: 800, marginTop: '6px' }}>Model Klasifikasi Kondisi &amp; Geofencing</h3>
-            <p style={{ color: '#475569', fontSize: '14px', marginTop: '10px', lineHeight: 1.6 }}>
+          <div style={{ backgroundColor: '#ffffff', border: '1px solid #e6e2d8', borderRadius: '20px', padding: '28px' }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, color: '#6d6296', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+              Kecerdasan Buatan
+            </span>
+            <h3 style={{ fontSize: '23px', fontWeight: 800, marginTop: '6px', color: '#10172E' }}>Model Klasifikasi Kondisi &amp; Geofencing</h3>
+            <p style={{ color: '#4a5568', fontSize: '14px', marginTop: '10px', lineHeight: 1.6 }}>
               Kombinasi data fisiologis dan pergerakan dianalisis untuk membedakan perilaku normal (berjalan, merumput, istirahat) dengan indikasi gangguan kesehatan.
             </p>
 
-            <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ backgroundColor: '#f8fafc', padding: '16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '14px' }}>
-                  <LuBrainCircuit color="#059669" size={18} />
+            <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ backgroundColor: '#F4F2EC', padding: '16px', borderRadius: '12px', border: '1px solid #e6e2d8', borderLeft: '4px solid #9A8FBF' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '14px', color: '#10172E' }}>
+                  <LuBrainCircuit color="#6d6296" size={18} />
                   <span>Deteksi Anomali Fisiologis</span>
                 </div>
-                <p style={{ fontSize: '13px', color: '#475569', marginTop: '6px', lineHeight: 1.55 }}>
-                  Menandai status sapi secara otomatis menjadi <strong>Abnormal</strong> apabila suhu tubuh, detak jantung, atau inaktivitas melewati ambang batas normal.
+                <p style={{ fontSize: '13px', color: '#4a5568', marginTop: '6px', lineHeight: 1.55, marginBottom: 0 }}>
+                  Menandai status sapi secara otomatis menjadi <strong style={{ color: '#a6463a' }}>Abnormal</strong> apabila suhu tubuh, detak jantung, atau inaktivitas melewati ambang batas normal.
                 </p>
               </div>
 
-              <div style={{ backgroundColor: '#f8fafc', padding: '16px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '14px' }}>
-                  <LuMapPin color="#059669" size={18} />
+              <div style={{ backgroundColor: '#F4F2EC', padding: '16px', borderRadius: '12px', border: '1px solid #e6e2d8', borderLeft: '4px solid #5E8C7B' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700, fontSize: '14px', color: '#10172E' }}>
+                  <LuMapPin color="#2F5D56" size={18} />
                   <span>Context-Aware Virtual Fencing</span>
                 </div>
-                <p style={{ fontSize: '13px', color: '#475569', marginTop: '6px', lineHeight: 1.55 }}>
+                <p style={{ fontSize: '13px', color: '#4a5568', marginTop: '6px', lineHeight: 1.55, marginBottom: 0 }}>
                   Mengaktifkan peringatan getaran bertahap saat sapi mendekati batas poligon lahan yang digambar pada peta dashboard.
                 </p>
               </div>
@@ -356,8 +433,8 @@ export default function LandingPage() {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ borderTop: '1px solid #e2e8f0', backgroundColor: '#fff', padding: '24px', textAlign: 'center', fontSize: '13px', color: '#64748b' }}>
-        © 2026 SmartCattle — Sistem Prototipe Berbasis LoRa untuk Pemantauan Fisiologis &amp; Pelacakan Spasial Ternak.
+      <footer style={{ borderTop: '1px solid #e6e2d8', backgroundColor: '#10172E', padding: '24px', textAlign: 'center', fontSize: '13px', color: '#94A3B8' }}>
+        © 2026 Smart Cattle Collar — Sistem Prototipe Berbasis LoRa untuk Pemantauan Fisiologis &amp; Pelacakan Spasial Ternak.
       </footer>
     </div>
   );

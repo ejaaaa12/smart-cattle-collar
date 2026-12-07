@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
-import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import Sidebar from '../components/Sidebar';
-import { dummyCattle, initialLahan } from '../data/dummyData';
-import { useRouter } from 'next/router';
+import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import Sidebar from "../components/Sidebar";
+import { dummyCattle, initialLahan } from "../data/dummyData";
+import { useRouter } from "next/router";
 import {
   LuTriangleAlert,
   LuMapPin,
@@ -12,15 +12,25 @@ import {
   LuThermometer,
   LuShieldAlert,
   LuCircleCheck,
-} from 'react-icons/lu';
-import { GiCow } from 'react-icons/gi';
-import { hitungLuasHektar } from '../utils/geo';
+} from "react-icons/lu";
+import { GiCow } from "react-icons/gi";
+import { hitungLuasHektar } from "../utils/geo";
 
-// Leaflet tidak support SSR, jadi wajib dynamic import tanpa ssr
-const FieldMapOverview = dynamic(() => import('../components/FieldMapOverview'), {
+const FieldMapOverview = dynamic(() => import("../components/FieldMapOverview"), {
   ssr: false,
   loading: () => (
-    <div style={{ height: '380px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f1f5f9', borderRadius: '12px', color: '#64748b', fontSize: '14px' }}>
+    <div
+      style={{
+        height: "420px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#F4F2EC",
+        borderRadius: "12px",
+        color: "#5b6475",
+        fontSize: "14px",
+      }}
+    >
       Memuat peta spasial ternak...
     </div>
   ),
@@ -28,67 +38,106 @@ const FieldMapOverview = dynamic(() => import('../components/FieldMapOverview'),
 
 export default function Dashboard() {
   const router = useRouter();
-  const [role, setRole] = useState('petugas');
+  const [role, setRole] = useState("petugas");
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const savedRole = localStorage.getItem('role');
+    const savedRole = localStorage.getItem("role");
     if (savedRole) setRole(savedRole);
+
+    const checkScreen = () => setIsMobile(window.innerWidth <= 768);
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
   }, []);
 
-  const abnormal = dummyCattle.filter((c) => c.status === 'abnormal');
+  const abnormal = dummyCattle.filter((c) => c.status === "abnormal");
   const normalCount = dummyCattle.length - abnormal.length;
   const totalLuas = initialLahan.reduce((sum, l) => sum + hitungLuasHektar(l.koordinat), 0);
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f1f5f9', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: isMobile ? "column" : "row",
+        minHeight: "100vh",
+        width: "100%",
+        maxWidth: "100%",
+        overflowX: "hidden",
+        backgroundColor: "#F4F2EC",
+        fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
+      }}
+    >
       <Sidebar />
 
-      {/* Tambahkan marginLeft: '240px' agar tidak tertutup sidebar fixed */}
-      <main style={{ flex: 1, marginLeft: '240px', minWidth: 0, padding: '28px 32px', overflowY: 'auto' }}>
-        {/* TOP HEADER BANNER */}
+      <main
+        style={{
+          flex: 1,
+          minWidth: 0,
+          width: "100%",
+          padding: isMobile ? "12px" : "16px 18px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "12px",
+          boxSizing: "border-box",
+        }}
+      >
+        {/* TOP HEADER BANNER: Biru Tua (#10172E) ke Hijau Teal Tua (#2F5D56) */}
         <div
           style={{
-            background: 'linear-gradient(135deg, #064e3b 0%, #0f172a 100%)',
-            borderRadius: '18px',
-            padding: '24px 28px',
-            color: '#ffffff',
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '16px',
-            marginBottom: '24px',
-            boxShadow: '0 10px 25px -10px rgba(15, 23, 42, 0.25)',
+            background: "linear-gradient(125deg, #10172E 0%, #1d3540 52%, #2F5D56 100%)",
+            borderRadius: "14px",
+            padding: isMobile ? "16px" : "18px 22px",
+            color: "#F4F2EC",
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px",
+            width: "100%",
+            border: "1px solid rgba(94, 140, 123, 0.28)",
+            boxShadow: "0 8px 22px -12px rgba(16, 23, 46, 0.3)",
+            boxSizing: "border-box",
           }}
         >
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+          <div style={{ minWidth: 0, flex: "1 1 260px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px", flexWrap: "wrap" }}>
               <span
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  backgroundColor: 'rgba(16, 185, 129, 0.2)',
-                  border: '1px solid rgba(52, 211, 153, 0.4)',
-                  color: '#6ee7b7',
-                  fontSize: '11px',
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "5px",
+                  backgroundColor: "rgba(94, 140, 123, 0.22)",
+                  border: "1px solid rgba(138, 181, 165, 0.45)",
+                  color: "#a7d3c3",
+                  fontSize: "10.5px",
                   fontWeight: 700,
-                  padding: '3px 10px',
-                  borderRadius: '999px',
-                  textTransform: 'uppercase',
+                  padding: "2px 9px",
+                  borderRadius: "999px",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.3px",
                 }}
               >
-                <LuRadio size={13} /> Gateway LoRa Online
+                <LuRadio size={12} /> Gateway LoRa Online
               </span>
-              <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-                Mode Akses: <strong style={{ color: '#e2e8f0', textTransform: 'capitalize' }}>{role}</strong>
+              <span
+                style={{
+                  fontSize: "11.5px",
+                  color: "#e2e8f0",
+                  backgroundColor: "rgba(154, 143, 191, 0.18)",
+                  border: "1px solid rgba(154, 143, 191, 0.32)",
+                  padding: "2px 9px",
+                  borderRadius: "999px",
+                }}
+              >
+                Mode Akses: <strong style={{ color: "#ffffff", textTransform: "capitalize" }}>{role}</strong>
               </span>
             </div>
 
-            <h1 style={{ fontSize: '26px', fontWeight: 800, margin: 0, letterSpacing: '-0.3px' }}>
+            <h1 style={{ fontSize: isMobile ? "20px" : "23px", fontWeight: 700, margin: 0, letterSpacing: "-0.3px", color: "#ffffff" }}>
               Dashboard Pemantauan Ternak
             </h1>
-            <p style={{ fontSize: '14px', color: '#cbd5e1', margin: '4px 0 0' }}>
+            <p style={{ fontSize: "13px", color: "#cbd5e1", margin: "3px 0 0" }}>
               Ringkasan kondisi fisiologis dan sebaran spasial ternak secara real-time.
             </p>
           </div>
@@ -96,151 +145,166 @@ export default function Dashboard() {
           <Link
             href="/sapi"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              backgroundColor: '#10b981',
-              color: '#ffffff',
-              padding: '10px 18px',
-              borderRadius: '10px',
-              textDecoration: 'none',
-              fontSize: '13px',
-              fontWeight: 700,
-              boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)',
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              backgroundColor: "#5E8C7B",
+              color: "#ffffff",
+              padding: "9px 15px",
+              borderRadius: "9px",
+              textDecoration: "none",
+              fontSize: "12.5px",
+              fontWeight: 600,
+              boxShadow: "0 4px 12px rgba(16, 23, 46, 0.22)",
+              whiteSpace: "nowrap",
             }}
           >
-            Lihat Semua Sapi <LuArrowUpRight size={16} />
+            Lihat Semua Sapi <LuArrowUpRight size={15} />
           </Link>
         </div>
 
-        {/* 3 KARTU STATISTIK */}
+        {/* 3 KARTU STATISTIK (Biru Dusty, Terakota, Hijau Sage) */}
         <div
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '20px',
-            marginBottom: '24px',
+            display: "grid",
+            gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "repeat(3, minmax(0, 1fr))",
+            gap: "12px",
+            width: "100%",
           }}
         >
-          {/* KARTU 1: TOTAL SAPI */}
+          {/* KARTU 1: TOTAL SAPI (Aksen Biru Dusty #5B87A6) */}
           <div
             style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '16px',
-              padding: '20px 24px',
-              border: '1px solid #e2e8f0',
-              borderLeft: '5px solid #2563eb',
-              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
+              backgroundColor: "#ffffff",
+              borderRadius: "14px",
+              padding: "16px 18px",
+              border: "1px solid #e6e2d8",
+              borderLeft: "4px solid #5B87A6",
+              boxShadow: "0 2px 8px rgba(16, 23, 46, 0.03)",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              minWidth: 0,
             }}
           >
-            <div>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: '#64748b' }}>Total Ternak Terdaftar</span>
-              <div style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>
-                {dummyCattle.length} <span style={{ fontSize: '14px', fontWeight: 500, color: '#64748b' }}>Ekor</span>
+            <div style={{ minWidth: 0 }}>
+              <span style={{ fontSize: "12px", fontWeight: 600, color: "#5b6475" }}>Total Ternak Terdaftar</span>
+              <div style={{ fontSize: "28px", fontWeight: 800, color: "#10172E", marginTop: "3px", lineHeight: 1.15 }}>
+                {dummyCattle.length} <span style={{ fontSize: "13px", fontWeight: 500, color: "#5b6475" }}>Ekor</span>
               </div>
-              <span style={{ fontSize: '12px', color: '#059669', fontWeight: 600 }}>
+              <span style={{ fontSize: "11.5px", color: "#5B87A6", fontWeight: 600 }}>
                 {normalCount} ekor dalam kondisi normal
               </span>
             </div>
 
             <div
               style={{
-                width: '50px',
-                height: '50px',
-                borderRadius: '14px',
-                backgroundColor: '#eff6ff',
-                color: '#2563eb',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                width: "46px",
+                height: "46px",
+                borderRadius: "12px",
+                backgroundColor: "rgba(91, 135, 166, 0.16)",
+                color: "#5B87A6",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
               }}
             >
-              <GiCow size={28} />
+              <GiCow size={25} />
             </div>
           </div>
 
-          {/* KARTU 2: KONDISI ABNORMAL */}
+          {/* KARTU 2: KONDISI ABNORMAL (Aksen Terakota #D9776A / Hijau Sage #5E8C7B) */}
           <div
             style={{
-              backgroundColor: abnormal.length > 0 ? '#fef2f2' : '#ffffff',
-              borderRadius: '16px',
-              padding: '20px 24px',
-              border: abnormal.length > 0 ? '1px solid #fecaca' : '1px solid #e2e8f0',
-              borderLeft: abnormal.length > 0 ? '5px solid #dc2626' : '5px solid #10b981',
-              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
+              backgroundColor: abnormal.length > 0 ? "#fffbfa" : "#ffffff",
+              borderRadius: "14px",
+              padding: "16px 18px",
+              border: abnormal.length > 0 ? "1px solid rgba(217, 119, 106, 0.45)" : "1px solid #e6e2d8",
+              borderLeft: abnormal.length > 0 ? "4px solid #D9776A" : "4px solid #5E8C7B",
+              boxShadow: "0 2px 8px rgba(16, 23, 46, 0.03)",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              minWidth: 0,
             }}
           >
-            <div>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: abnormal.length > 0 ? '#991b1b' : '#64748b' }}>
+            <div style={{ minWidth: 0 }}>
+              <span style={{ fontSize: "12px", fontWeight: 600, color: abnormal.length > 0 ? "#a6463a" : "#5b6475" }}>
                 Kondisi Abnormal
               </span>
-              <div style={{ fontSize: '32px', fontWeight: 800, color: abnormal.length > 0 ? '#dc2626' : '#0f172a', marginTop: '4px' }}>
-                {abnormal.length} <span style={{ fontSize: '14px', fontWeight: 500 }}>Ekor</span>
+              <div
+                style={{
+                  fontSize: "28px",
+                  fontWeight: 800,
+                  color: abnormal.length > 0 ? "#a6463a" : "#10172E",
+                  marginTop: "3px",
+                  lineHeight: 1.15,
+                }}
+              >
+                {abnormal.length} <span style={{ fontSize: "13px", fontWeight: 500 }}>Ekor</span>
               </div>
-              <span style={{ fontSize: '12px', color: abnormal.length > 0 ? '#b91c1c' : '#059669', fontWeight: 600 }}>
-                {abnormal.length > 0 ? 'Memerlukan pengecekan segera' : 'Semua ternak terpantau aman'}
+              <span style={{ fontSize: "11.5px", color: abnormal.length > 0 ? "#D9776A" : "#2F5D56", fontWeight: 600 }}>
+                {abnormal.length > 0 ? "Memerlukan pengecekan segera" : "Semua ternak terpantau aman"}
               </span>
             </div>
 
             <div
               style={{
-                width: '50px',
-                height: '50px',
-                borderRadius: '14px',
-                backgroundColor: abnormal.length > 0 ? '#fee2e2' : '#d1fae5',
-                color: abnormal.length > 0 ? '#dc2626' : '#059669',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                width: "46px",
+                height: "46px",
+                borderRadius: "12px",
+                backgroundColor: abnormal.length > 0 ? "rgba(217, 119, 106, 0.18)" : "rgba(94, 140, 123, 0.16)",
+                color: abnormal.length > 0 ? "#D9776A" : "#5E8C7B",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
               }}
             >
-              {abnormal.length > 0 ? <LuTriangleAlert size={26} /> : <LuCircleCheck size={26} />}
+              {abnormal.length > 0 ? <LuTriangleAlert size={23} /> : <LuCircleCheck size={23} />}
             </div>
           </div>
 
-          {/* KARTU 3: TOTAL LUAS LAHAN */}
+          {/* KARTU 3: TOTAL LUAS LAHAN (Aksen Hijau Sage #5E8C7B) */}
           <div
             style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '16px',
-              padding: '20px 24px',
-              border: '1px solid #e2e8f0',
-              borderLeft: '5px solid #059669',
-              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.04)',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
+              backgroundColor: "#ffffff",
+              borderRadius: "14px",
+              padding: "16px 18px",
+              border: "1px solid #e6e2d8",
+              borderLeft: "4px solid #5E8C7B",
+              boxShadow: "0 2px 8px rgba(16, 23, 46, 0.03)",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              minWidth: 0,
             }}
           >
-            <div>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: '#64748b' }}>Total Luas Lahan</span>
-              <div style={{ fontSize: '32px', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>
-                {totalLuas.toFixed(2)} <span style={{ fontSize: '15px', fontWeight: 600, color: '#059669' }}>ha</span>
+            <div style={{ minWidth: 0 }}>
+              <span style={{ fontSize: "12px", fontWeight: 600, color: "#5b6475" }}>Total Luas Lahan</span>
+              <div style={{ fontSize: "28px", fontWeight: 800, color: "#10172E", marginTop: "3px", lineHeight: 1.15 }}>
+                {totalLuas.toFixed(2)} <span style={{ fontSize: "14px", fontWeight: 600, color: "#2F5D56" }}>ha</span>
               </div>
-              <span style={{ fontSize: '12px', color: '#64748b' }}>
+              <span style={{ fontSize: "11.5px", color: "#5b6475" }}>
                 {initialLahan.length} zona virtual fencing aktif
               </span>
             </div>
 
             <div
               style={{
-                width: '50px',
-                height: '50px',
-                borderRadius: '14px',
-                backgroundColor: '#ecfdf5',
-                color: '#059669',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                width: "46px",
+                height: "46px",
+                borderRadius: "12px",
+                backgroundColor: "rgba(94, 140, 123, 0.16)",
+                color: "#2F5D56",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
               }}
             >
-              <LuMapPin size={26} />
+              <LuMapPin size={23} />
             </div>
           </div>
         </div>
@@ -248,28 +312,35 @@ export default function Dashboard() {
         {/* GRID BAWAH: PETA LOKASI & PANEL PERLU PERHATIAN */}
         <div
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1.7fr) minmax(300px, 1fr)',
-            gap: '20px',
-            alignItems: 'start',
+            display: "grid",
+            gridTemplateColumns: isMobile ? "minmax(0, 1fr)" : "minmax(0, 2.15fr) minmax(280px, 1fr)",
+            gap: "12px",
+            alignItems: "stretch",
+            flex: 1,
+            width: "100%",
           }}
         >
           {/* PANEL KIRI: PETA LOKASI SAPI */}
           <div
             style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '18px',
-              padding: '22px',
-              border: '1px solid #e2e8f0',
-              boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+              backgroundColor: "#ffffff",
+              borderRadius: "14px",
+              padding: "16px 18px",
+              border: "1px solid #e6e2d8",
+              boxShadow: "0 2px 10px rgba(16, 23, 46, 0.03)",
+              display: "flex",
+              flexDirection: "column",
+              minWidth: 0,
+              width: "100%",
+              boxSizing: "border-box",
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <div>
-                <h2 style={{ fontSize: '17px', fontWeight: 700, color: '#0f172a', margin: 0 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", gap: "8px", flexWrap: "wrap" }}>
+              <div style={{ minWidth: 0 }}>
+                <h2 style={{ fontSize: "16px", fontWeight: 700, color: "#10172E", margin: 0 }}>
                   Peta Lokasi &amp; Zona Virtual Fencing
                 </h2>
-                <p style={{ fontSize: '12px', color: '#64748b', margin: '2px 0 0' }}>
+                <p style={{ fontSize: "12px", color: "#5b6475", margin: "2px 0 0" }}>
                   Sebaran koordinat GPS node kalung terhadap poligon area penggembalaan
                 </p>
               </div>
@@ -277,21 +348,22 @@ export default function Dashboard() {
               <Link
                 href="/lahan"
                 style={{
-                  fontSize: '12px',
+                  fontSize: "12px",
                   fontWeight: 600,
-                  color: '#059669',
-                  backgroundColor: '#ecfdf5',
-                  padding: '6px 12px',
-                  borderRadius: '8px',
-                  textDecoration: 'none',
-                  border: '1px solid #a7f3d0',
+                  color: "#10172E",
+                  backgroundColor: "rgba(154, 143, 191, 0.2)",
+                  padding: "6px 12px",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  border: "1px solid rgba(154, 143, 191, 0.45)",
+                  whiteSpace: "nowrap",
                 }}
               >
                 Kelola Lahan →
               </Link>
             </div>
 
-            <div style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid #cbd5e1' }}>
+            <div style={{ borderRadius: "10px", overflow: "hidden", border: "1px solid #dcd7cb", width: "100%", flex: 1, minHeight: "400px" }}>
               <FieldMapOverview />
             </div>
           </div>
@@ -299,26 +371,32 @@ export default function Dashboard() {
           {/* PANEL KANAN: PERLU PERHATIAN */}
           <div
             style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '18px',
-              padding: '22px',
-              border: '1px solid #e2e8f0',
-              boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+              backgroundColor: "#ffffff",
+              borderRadius: "14px",
+              padding: "16px 18px",
+              border: "1px solid #e6e2d8",
+              boxShadow: "0 2px 10px rgba(16, 23, 46, 0.03)",
+              display: "flex",
+              flexDirection: "column",
+              minWidth: 0,
+              width: "100%",
+              boxSizing: "border-box",
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h2 style={{ fontSize: '17px', fontWeight: 700, color: '#0f172a', margin: 0 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px", gap: "8px" }}>
+              <h2 style={{ fontSize: "16px", fontWeight: 700, color: "#10172E", margin: 0 }}>
                 Perlu Perhatian
               </h2>
               {abnormal.length > 0 && (
                 <span
                   style={{
-                    backgroundColor: '#fee2e2',
-                    color: '#dc2626',
-                    fontSize: '12px',
+                    backgroundColor: "rgba(217, 119, 106, 0.18)",
+                    color: "#a6463a",
+                    fontSize: "11px",
                     fontWeight: 700,
-                    padding: '2px 10px',
-                    borderRadius: '999px',
+                    padding: "2px 9px",
+                    borderRadius: "999px",
+                    whiteSpace: "nowrap",
                   }}
                 >
                   {abnormal.length} Peringatan
@@ -327,65 +405,69 @@ export default function Dashboard() {
             </div>
 
             {abnormal.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '32px 16px', backgroundColor: '#f8fafc', borderRadius: '12px', color: '#64748b', fontSize: '13px' }}>
+              <div style={{ textAlign: "center", padding: "28px 14px", backgroundColor: "#F4F2EC", borderRadius: "10px", color: "#5b6475", fontSize: "13px" }}>
                 Tidak ada peringatan anomali saat ini.
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 {abnormal.map((cattle) => {
                   const suhuVal = cattle.suhu ?? cattle.temperature;
                   const isFever = suhuVal >= 39.5;
                   return (
                     <div
                       key={cattle.id}
-                      onClick={() => router.push('/sapi')}
+                      onClick={() => router.push("/sapi")}
                       style={{
-                        cursor: 'pointer',
-                        padding: '14px',
-                        borderRadius: '12px',
-                        backgroundColor: isFever ? '#fef2f2' : '#fffbeb',
-                        border: isFever ? '1px solid #fecaca' : '1px solid #fde68a',
+                        cursor: "pointer",
+                        padding: "12px 14px",
+                        borderRadius: "10px",
+                        backgroundColor: isFever ? "#fffbfa" : "#fdfaf2",
+                        border: isFever
+                          ? "1px solid rgba(217, 119, 106, 0.45)"
+                          : "1px solid rgba(227, 183, 102, 0.55)",
                       }}
                     >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "5px", gap: "6px", flexWrap: "wrap" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
                           <span
                             style={{
-                              width: '28px',
-                              height: '28px',
-                              borderRadius: '8px',
-                              backgroundColor: isFever ? '#fee2e2' : '#fef3c7',
-                              color: isFever ? '#dc2626' : '#d97706',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
+                              width: "26px",
+                              height: "26px",
+                              borderRadius: "7px",
+                              backgroundColor: isFever
+                                ? "rgba(217, 119, 106, 0.18)"
+                                : "rgba(227, 183, 102, 0.28)",
+                              color: isFever ? "#D9776A" : "#9c7224",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
                               flexShrink: 0,
                             }}
                           >
-                            {isFever ? <LuThermometer size={16} /> : <LuShieldAlert size={16} />}
+                            {isFever ? <LuThermometer size={15} /> : <LuShieldAlert size={15} />}
                           </span>
-                          <strong style={{ fontSize: '14px', color: '#0f172a' }}>
+                          <strong style={{ fontSize: "13.5px", color: "#10172E" }}>
                             {cattle.nama || cattle.name || `Sapi #${cattle.id}`}
                           </strong>
                         </div>
 
                         <span
                           style={{
-                            fontSize: '11px',
+                            fontSize: "11px",
                             fontWeight: 700,
-                            padding: '2px 8px',
-                            borderRadius: '6px',
-                            backgroundColor: isFever ? '#dc2626' : '#d97706',
-                            color: '#ffffff',
-                            whiteSpace: 'nowrap',
+                            padding: "2px 8px",
+                            borderRadius: "6px",
+                            backgroundColor: isFever ? "#D9776A" : "#E3B766",
+                            color: isFever ? "#ffffff" : "#10172E",
+                            whiteSpace: "nowrap",
                           }}
                         >
-                          {suhuVal ? `${suhuVal}°C • ` : ''}{cattle.aktivitas || cattle.activity || 'Abnormal'}
+                          {suhuVal ? `${suhuVal}°C • ` : ""}{cattle.aktivitas || cattle.activity || "Abnormal"}
                         </span>
                       </div>
 
-                      <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.5, margin: 0 }}>
-                        {cattle.catatan || cattle.keterangan || cattle.alert || 'Terdeteksi parameter di luar batas normal.'}
+                      <p style={{ fontSize: "12.5px", color: "#5b6475", lineHeight: 1.45, margin: 0 }}>
+                        {cattle.catatan || cattle.keterangan || cattle.alert || "Terdeteksi parameter di luar batas normal."}
                       </p>
                     </div>
                   );
